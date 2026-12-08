@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-08T14:27:23.227Z",
+  "updatedAt": "2026-12-08T14:27:30.627Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5382,10 +5382,19 @@
     {
       "id": "WI-0017",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-08T14:27:23.227Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".dokimos/installation.json"
+        },
+        {
+          "type": "tests",
+          "path": "docs/evidence/WI-0017-dokimos-upgrade.txt"
+        }
+      ],
+      "updatedAt": "2026-12-08T14:27:30.627Z",
       "telemetryExecutionIds": [
         "EXE-20261208T142724194Z-4679d4f3"
       ],
@@ -5408,7 +5417,8 @@
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-12-08T14:27:30.627Z"
     }
   ]
 }
