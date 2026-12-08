@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-08T10:11:14Z",
+  "updatedAt": "2026-12-08T10:26:12Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5292,6 +5292,37 @@
         }
       },
       "completedAt": "2026-12-08T10:11:14Z"
+    },
+    {
+      "id": "WI-0013",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-12-08T10:26:12Z",
+      "telemetryExecutionIds": [
+        "EXE-20261208T102613911Z-491dc37c"
+      ],
+      "latestCheckpoint": {
+        "id": "3e9e0f43deba46e143a9c1a4",
+        "recordedAt": "2026-12-08T10:26:16Z",
+        "executionId": "EXE-20261208T102613911Z-491dc37c",
+        "repository": "aegis",
+        "branch": "claude/echelon-portfolio-completion-h5t2hb",
+        "commit": "e16e70e0b8191c0e4156d51dd8696cc7409dfa72",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/echelon-portfolio-completion-h5t2hb",
+        "remoteCommit": "e16e70e0b8191c0e4156d51dd8696cc7409dfa72",
+        "summary": "CI batching applied to build.yml and praxis-validation.yml",
+        "nextAction": "complete; merge after CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
