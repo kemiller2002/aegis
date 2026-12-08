@@ -204,6 +204,6 @@
 | WI-0010 | Move Dokimos CI gate from 0.1.0 to 0.11.1 (echelon-current 1.42.0) | complete |  | medium |
 | WI-0011 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
 | WI-0012 | Pin FSharp.Core in Aegis.Core.Tests so the suite restores under the declared .NET 8 SDK (NU1605 downgrade) | complete |  | medium |
-| WI-0013 | Re-implement CI batching (issue #7) from Praxis GV-CI-BATCH-001: per-event/per-ref concurrency, never cancel main, debounce job, timeout-minutes; supersedes PR #8 whose policy is obsolete | active |  | medium |
+| WI-0013 | Re-implement CI batching (issue #7) from Praxis GV-CI-BATCH-001: per-event/per-ref concurrency, never cancel main, debounce job, timeout-minutes; supersedes PR #8 whose policy is obsolete | complete |  | medium |
 | WI-0014 | Repair release v2 adoption (supersedes PR #11): rebase without state files; drop MIT PackageLicenseExpression (packages are PolyForm-Noncommercial); distribution.package null for the 3-package family; do not mark .snupkg as primary; SHA-pin attest-build-provenance | captured |  | medium |
 | WI-0015 | Contribution provenance AEG-PROV-001..012 (PR #3) blocked on Praxis PR #78 merging praxis.provenance/1 rev 1.2; then rebase, re-vendor fixtures, fix DF-ROS-2026-A037 reference, release 2.1.0. PR #4 superseded by #3 (Praxis #81 closed obsolete); harvest its compatibility and C# tests | captured |  | medium |

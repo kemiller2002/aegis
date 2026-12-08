@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-08T10:26:12Z",
+  "updatedAt": "2026-12-08T10:40:29Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5296,33 +5296,47 @@
     {
       "id": "WI-0013",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-08T10:26:12Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/build.yml"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/praxis-validation.yml"
+        },
+        {
+          "type": "tests",
+          "path": ".ros/executions/EXE-20261208T102613911Z-491dc37c/evidence/ci-check-runs.json"
+        }
+      ],
+      "updatedAt": "2026-12-08T10:40:29Z",
       "telemetryExecutionIds": [
         "EXE-20261208T102613911Z-491dc37c"
       ],
       "latestCheckpoint": {
-        "id": "3e9e0f43deba46e143a9c1a4",
-        "recordedAt": "2026-12-08T10:26:16Z",
+        "id": "d4be317267728d1342c7ecf9",
+        "recordedAt": "2026-12-08T10:40:27Z",
         "executionId": "EXE-20261208T102613911Z-491dc37c",
         "repository": "aegis",
         "branch": "claude/echelon-portfolio-completion-h5t2hb",
-        "commit": "e16e70e0b8191c0e4156d51dd8696cc7409dfa72",
+        "commit": "b6d38ecabcf93d46be2579f6fb716e94a39d6698",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/aegis"
         },
         "remoteBranch": "claude/echelon-portfolio-completion-h5t2hb",
-        "remoteCommit": "e16e70e0b8191c0e4156d51dd8696cc7409dfa72",
-        "summary": "CI batching applied to build.yml and praxis-validation.yml",
-        "nextAction": "complete; merge after CI",
+        "remoteCommit": "b6d38ecabcf93d46be2579f6fb716e94a39d6698",
+        "summary": "CI batching verified on PR #32 CI",
+        "nextAction": "merge",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-12-08T10:40:29Z"
     }
   ]
 }
