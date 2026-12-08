@@ -1,0 +1,7 @@
+conditor v0.10.34 ci-policy check, 2026-12-08T13:57:19.339Z
+before (origin/main 83583dc): 8 findings: CIP-001 x2 (build.yml:11, praxis-validation.yml:11), CIP-006 x2, CIP-002 + CIP-005 dokimos.yml, CIP-005 x2 publish-nuget.yml
+after:
+CIP-002 .github/workflows/dokimos.yml:1 a push or pull-request workflow has no workflow-level concurrency group, so superseded runs accumulate
+CIP-005 .github/workflows/dokimos.yml:23 job `quality` has no `timeout-minutes`
+CI policy: FAIL (2 findings in 4 workflows)
+remaining dokimos.yml findings are in a Dokimos-managed file; fixed upstream in the Dokimos init template, then picked up by dokimos upgrade.
