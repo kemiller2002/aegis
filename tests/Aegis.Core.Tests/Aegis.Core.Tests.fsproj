@@ -5,6 +5,11 @@
     <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningsAsErrors />
+    <!-- Pin FSharp.Core to the same floor as the packages under test instead of
+         taking the building SDK's implicit version: with only the .NET 8 SDK
+         that build.yml declares, the implicit 8.0.x reference is a downgrade
+         from the libraries' 10.1.400 pin and restore fails with NU1605. -->
+    <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
   </PropertyGroup>
 
   <ItemGroup>
@@ -29,6 +34,7 @@
   <!-- Test-only dependencies. The core itself stays dependency-free
        (core 35, logging 42). -->
   <ItemGroup>
+    <PackageReference Include="FSharp.Core" Version="10.1.400" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
