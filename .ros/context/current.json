@@ -5388,7 +5388,27 @@
       "updatedAt": "2026-12-08T14:27:23.227Z",
       "telemetryExecutionIds": [
         "EXE-20261208T142724194Z-4679d4f3"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "db6780ec0a31646937f4df9d",
+        "recordedAt": "2026-12-08T14:27:27.334Z",
+        "executionId": "EXE-20261208T142724194Z-4679d4f3",
+        "repository": "aegis",
+        "branch": "claude/echelon-portfolio-completion-h5t2hb",
+        "commit": "554bd611ecc81af841fac7cbbbd0dc787b75e6dd",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/echelon-portfolio-completion-h5t2hb",
+        "remoteCommit": "554bd611ecc81af841fac7cbbbd0dc787b75e6dd",
+        "summary": "Dokimos 0.13.0 installed; verify healthy; CI policy PASS",
+        "nextAction": "PR, CI, merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
