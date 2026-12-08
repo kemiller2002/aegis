@@ -7,9 +7,27 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && format('main-{0}', github.sha) || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  dotnet:
+  # Praxis CI batching (GV-CI-BATCH-001): branches and pull requests wait
+  # 10 minutes so only the newest push in a batch builds; main never waits
+  # and is never cancelled. The job always runs (only its step is
+  # conditional) so dependants are not skipped.
+  debounce:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Wait for commit batch
+        if: github.ref != 'refs/heads/main'
+        run: sleep 600
+
+  dotnet:
+    needs: debounce
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -27,7 +45,9 @@ jobs:
   # installed 8.0 SDK for its run only; no global.json is committed, so
   # packing and consumers are unaffected.
   dotnet-declared-sdk:
+    needs: debounce
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
