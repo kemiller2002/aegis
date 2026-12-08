@@ -18,3 +18,27 @@ jobs:
       - run: dotnet restore Aegis.sln
       - run: dotnet build Aegis.sln --no-restore --configuration Release
       - run: dotnet test Aegis.sln --no-build --configuration Release --verbosity normal
+
+  # Regression guard for WI-0012. Hosted runners carry newer SDKs than the
+  # one setup-dotnet installs, and without a global.json the newest one wins,
+  # so the job above never exercises the declared 8.0 SDK. That hid an
+  # NU1605 FSharp.Core downgrade in the test project that broke restore for
+  # anyone with only .NET 8 installed. This job pins SDK selection to the
+  # installed 8.0 SDK for its run only; no global.json is committed, so
+  # packing and consumers are unaffected.
+  dotnet-declared-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Pin SDK selection to the declared 8.0 SDK
+        run: |
+          sdk=$(dotnet --list-sdks | awk '/^8\.0\./ {print $1}' | sort -V | tail -1)
+          test -n "$sdk"
+          dotnet new globaljson --sdk-version "$sdk" --roll-forward disable --force
+          dotnet --version
+      - run: dotnet restore Aegis.sln
+      - run: dotnet build Aegis.sln --no-restore --configuration Release
+      - run: dotnet test Aegis.sln --no-build --configuration Release

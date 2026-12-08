@@ -203,3 +203,4 @@
 | WI-0009 | Upgrade to echelon-current 1.42.0 (praxis 3.7.2->3.25.0, ordo 1.5.0->1.20.0) | complete |  | medium |
 | WI-0010 | Move Dokimos CI gate from 0.1.0 to 0.11.1 (echelon-current 1.42.0) | complete |  | medium |
 | WI-0011 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
+| WI-0012 | Pin FSharp.Core in Aegis.Core.Tests so the suite restores under the declared .NET 8 SDK (NU1605 downgrade) | complete |  | medium |

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="54936db8-e102-474a-ad82-de449ae11f7e" name="@vm 2026-12-08 10:10:40" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T10:10:40.8550512+00:00" queuing="2026-12-08T10:10:40.8550512+00:00" start="2026-12-08T10:10:39.3345540+00:00" finish="2026-12-08T10:10:40.8639495+00:00" />
+  <TestSettings name="default" id="a8834790-7b45-4583-be68-a1b57d62e9ee">
+    <Deployment runDeploymentRoot="_vm_2026-12-08_10_10_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5da90447-8516-4761-b9b2-ac07f59cde4f" testId="b0135318-2eb5-c32c-3e74-596a96323862" testName="Aegis.CSharpTests.ConsumabilityTests.A_fault_can_be_constructed_from_csharp" computerName="vm" duration="00:00:00.0350533" startTime="2026-12-08T10:10:40.4910486+00:00" endTime="2026-12-08T10:10:40.4910642+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5da90447-8516-4761-b9b2-ac07f59cde4f" />
+    <UnitTestResult executionId="059fbdd9-8828-4657-b917-9e3ed59a755f" testId="d2cdceff-9b63-36e3-cd1d-5046105fb5c0" testName="Aegis.CSharpTests.ConsumabilityTests.The_health_projection_is_readable_from_csharp" computerName="vm" duration="00:00:00.0043573" startTime="2026-12-08T10:10:40.6059221+00:00" endTime="2026-12-08T10:10:40.6059222+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="059fbdd9-8828-4657-b917-9e3ed59a755f" />
+    <UnitTestResult executionId="45c2c335-d3b6-4ae2-86d6-3035498c74b2" testId="02b18404-8545-c433-de81-e1a0e5daa0e3" testName="Aegis.CSharpTests.ConsumabilityTests.A_stored_event_can_be_indexed_from_csharp" computerName="vm" duration="00:00:00.0035764" startTime="2026-12-08T10:10:40.6137957+00:00" endTime="2026-12-08T10:10:40.6137958+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45c2c335-d3b6-4ae2-86d6-3035498c74b2" />
+    <UnitTestResult executionId="9af6db7e-dfa5-471d-b18c-4cdeb235926d" testId="c47b1ed7-2d9a-c0dc-9144-010e49becb1b" testName="Aegis.CSharpTests.ConsumabilityTests.An_event_can_be_serialized_from_csharp" computerName="vm" duration="00:00:00.0358606" startTime="2026-12-08T10:10:40.5338335+00:00" endTime="2026-12-08T10:10:40.5338337+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9af6db7e-dfa5-471d-b18c-4cdeb235926d" />
+    <UnitTestResult executionId="a4c814a1-ec4c-4799-b8d4-6eb0d2473d94" testId="f4072724-273f-2ee0-4edf-054496656fe1" testName="Aegis.CSharpTests.ConsumabilityTests.The_named_sinks_are_constructible_from_csharp" computerName="vm" duration="00:00:00.0007342" startTime="2026-12-08T10:10:40.4953188+00:00" endTime="2026-12-08T10:10:40.4953189+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a4c814a1-ec4c-4799-b8d4-6eb0d2473d94" />
+    <UnitTestResult executionId="655c6baa-57ec-45bd-b81a-e39a6a493bcb" testId="e0027ac5-7a61-17a4-b6a6-40d5f1116394" testName="Aegis.CSharpTests.ConsumabilityTests.A_presentation_can_be_built_and_read_from_csharp" computerName="vm" duration="00:00:00.0016018" startTime="2026-12-08T10:10:40.5956753+00:00" endTime="2026-12-08T10:10:40.5956754+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="655c6baa-57ec-45bd-b81a-e39a6a493bcb" />
+    <UnitTestResult executionId="13f93d99-d0c1-45a8-879f-dfba1411320b" testId="79d00ed4-f802-077e-34bd-d4d40584dc57" testName="Aegis.CSharpTests.ConsumabilityTests.Reporting_through_a_collector_works_from_csharp" computerName="vm" duration="00:00:00.0027665" startTime="2026-12-08T10:10:40.6017982+00:00" endTime="2026-12-08T10:10:40.6017983+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13f93d99-d0c1-45a8-879f-dfba1411320b" />
+    <UnitTestResult executionId="29674bfa-6379-44c8-bb9c-3cb014c637f4" testId="0d9690f0-f798-e5cc-266d-9c15dd3ef708" testName="Aegis.CSharpTests.ConsumabilityTests.Redaction_still_applies_when_driven_from_csharp" computerName="vm" duration="00:00:00.0711070" startTime="2026-12-08T10:10:40.5935499+00:00" endTime="2026-12-08T10:10:40.5935500+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29674bfa-6379-44c8-bb9c-3cb014c637f4" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.Reporting_through_a_collector_works_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="79d00ed4-f802-077e-34bd-d4d40584dc57">
+      <Execution id="13f93d99-d0c1-45a8-879f-dfba1411320b" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="Reporting_through_a_collector_works_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.A_stored_event_can_be_indexed_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="02b18404-8545-c433-de81-e1a0e5daa0e3">
+      <Execution id="45c2c335-d3b6-4ae2-86d6-3035498c74b2" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="A_stored_event_can_be_indexed_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.A_fault_can_be_constructed_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="b0135318-2eb5-c32c-3e74-596a96323862">
+      <Execution id="5da90447-8516-4761-b9b2-ac07f59cde4f" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="A_fault_can_be_constructed_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.The_health_projection_is_readable_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="d2cdceff-9b63-36e3-cd1d-5046105fb5c0">
+      <Execution id="059fbdd9-8828-4657-b917-9e3ed59a755f" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="The_health_projection_is_readable_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.The_named_sinks_are_constructible_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="f4072724-273f-2ee0-4edf-054496656fe1">
+      <Execution id="a4c814a1-ec4c-4799-b8d4-6eb0d2473d94" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="The_named_sinks_are_constructible_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.A_presentation_can_be_built_and_read_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="e0027ac5-7a61-17a4-b6a6-40d5f1116394">
+      <Execution id="655c6baa-57ec-45bd-b81a-e39a6a493bcb" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="A_presentation_can_be_built_and_read_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.An_event_can_be_serialized_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="c47b1ed7-2d9a-c0dc-9144-010e49becb1b">
+      <Execution id="9af6db7e-dfa5-471d-b18c-4cdeb235926d" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="An_event_can_be_serialized_from_csharp" />
+    </UnitTest>
+    <UnitTest name="Aegis.CSharpTests.ConsumabilityTests.Redaction_still_applies_when_driven_from_csharp" storage="/home/user/aegis/tests/aegis.core.csharptests/bin/release/net8.0/aegis.core.csharptests.dll" id="0d9690f0-f798-e5cc-266d-9c15dd3ef708">
+      <Execution id="29674bfa-6379-44c8-bb9c-3cb014c637f4" />
+      <TestMethod codeBase="/home/user/aegis/tests/Aegis.Core.CSharpTests/bin/Release/net8.0/Aegis.Core.CSharpTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Aegis.CSharpTests.ConsumabilityTests" name="Redaction_still_applies_when_driven_from_csharp" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b0135318-2eb5-c32c-3e74-596a96323862" executionId="5da90447-8516-4761-b9b2-ac07f59cde4f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2cdceff-9b63-36e3-cd1d-5046105fb5c0" executionId="059fbdd9-8828-4657-b917-9e3ed59a755f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="02b18404-8545-c433-de81-e1a0e5daa0e3" executionId="45c2c335-d3b6-4ae2-86d6-3035498c74b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c47b1ed7-2d9a-c0dc-9144-010e49becb1b" executionId="9af6db7e-dfa5-471d-b18c-4cdeb235926d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4072724-273f-2ee0-4edf-054496656fe1" executionId="a4c814a1-ec4c-4799-b8d4-6eb0d2473d94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0027ac5-7a61-17a4-b6a6-40d5f1116394" executionId="655c6baa-57ec-45bd-b81a-e39a6a493bcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79d00ed4-f802-077e-34bd-d4d40584dc57" executionId="13f93d99-d0c1-45a8-879f-dfba1411320b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d9690f0-f798-e5cc-266d-9c15dd3ef708" executionId="29674bfa-6379-44c8-bb9c-3cb014c637f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="8" executed="8" passed="8" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.10]   Discovering: Aegis.Core.CSharpTests
+[xUnit.net 00:00:00.20]   Discovered:  Aegis.Core.CSharpTests
+[xUnit.net 00:00:00.22]   Starting:    Aegis.Core.CSharpTests
+[xUnit.net 00:00:00.58]   Finished:    Aegis.Core.CSharpTests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

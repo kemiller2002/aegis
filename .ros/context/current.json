@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-11-26T00:25:20.000Z",
+  "updatedAt": "2026-12-08T10:11:14Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5243,6 +5243,55 @@
         }
       },
       "completedAt": "2026-11-26T00:25:20.000Z"
+    },
+    {
+      "id": "WI-0012",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/Aegis.Core.Tests/Aegis.Core.Tests.fsproj"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/workflows/build.yml"
+        },
+        {
+          "type": "tests",
+          "path": ".ros/executions/EXE-20261208T101017288Z-516c248b/evidence/test-results-2.trx"
+        },
+        {
+          "type": "tests",
+          "path": ".ros/executions/EXE-20261208T101017288Z-516c248b/evidence/test-results-1.trx"
+        }
+      ],
+      "updatedAt": "2026-12-08T10:11:14Z",
+      "telemetryExecutionIds": [
+        "EXE-20261208T101017288Z-516c248b"
+      ],
+      "latestCheckpoint": {
+        "id": "c1b3f1f5975523b6eb7062c7",
+        "recordedAt": "2026-12-08T10:11:12Z",
+        "executionId": "EXE-20261208T101017288Z-516c248b",
+        "repository": "aegis",
+        "branch": "claude/echelon-portfolio-completion-h5t2hb",
+        "commit": "edff8feacd07c0eddf839d45fe6f8ffd673cf9ea",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/echelon-portfolio-completion-h5t2hb",
+        "remoteCommit": "edff8feacd07c0eddf839d45fe6f8ffd673cf9ea",
+        "summary": "Test project pins FSharp.Core 10.1.400; CI job exercises declared SDK 8; 349 tests pass on SDK 8.0.428",
+        "nextAction": "Complete WI-0012, open PR, merge after CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-08T10:11:14Z"
     }
   ]
 }
