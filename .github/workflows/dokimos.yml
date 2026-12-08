@@ -1,4 +1,4 @@
-# Managed by Dokimos (installed by `dokimos init`; Dokimos 0.11.1). Pinned: do not float these versions.
+# Managed by Dokimos (installed by `dokimos init`; Dokimos 0.13.0). Pinned: do not float these versions.
 name: Dokimos
 
 on:
@@ -19,9 +19,17 @@ on:
 permissions:
   contents: write
 
+# One group per workflow, event and ref (never per commit): a newer run
+# supersedes an older one on pull requests and branches, while runs on the
+# default branch, including baseline-acceptance dispatches, are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,9 +46,9 @@ jobs:
       - name: Test (TRX captured as evidence)
         continue-on-error: true
         run: dotnet test Aegis.sln --configuration Release --no-build --logger trx --results-directory artifacts/dokimos/test-results
-      - uses: kemiller2002/dokimos/actions/quality-gate@fecbe0c51dda4d87a78e43a034c38c00e6045c7b
+      - uses: kemiller2002/dokimos/actions/quality-gate@304f9bb6c5534c6044571ffbea6aa0e116979cec
         with:
-          version: 0.11.1
+          version: 0.13.0
           source: src
           policy: .dokimos/policy.json
           build-log: artifacts/dokimos/build.log
