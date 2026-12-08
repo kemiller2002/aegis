@@ -1,0 +1,8 @@
+Dokimos upgrade 0.11.1 -> 0.13.0, 2026-12-08T14:27:25.023Z
+binary: dokimos-v0.13.0 linux-x64 (304f9bb), tarball verified against dokimos-checksums.txt
+command: dokimos upgrade --root . --version 0.13.0 --action-ref 304f9bb6c5534c6044571ffbea6aa0e116979cec --source src --build-target Aegis.sln --evidence-branch dokimos-evidence --default-branch main (values from .dokimos/installation.json)
+dokimos verify:
+  "DokimosVersion": "0.13.0+304f9bb6c5534c6044571ffbea6aa0e116979cec",
+  "Healthy": true,
+conditor v0.10.34 ci-policy check (before: 2 findings, dokimos.yml CIP-002/CIP-005):
+CI policy: PASS (4 workflows)

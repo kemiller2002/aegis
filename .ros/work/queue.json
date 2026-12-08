@@ -3808,6 +3808,27 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0017",
+      "title": "Upgrade Dokimos 0.11.1 -> 0.13.0 (CI-policy-conformant managed workflow; git HEAD verification candidate)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-08T14:27:22.543Z",
+      "updatedAt": "2026-12-08T14:27:22.893Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }
