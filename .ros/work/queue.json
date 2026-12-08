@@ -3787,6 +3787,27 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0016",
+      "title": "Conform Aegis workflows to Conditor CI policy: per-ref main concurrency group (CIP-001, R7-REM-004), push filtered to main (CIP-006), publish job timeouts (CIP-005); dokimos.yml CIP-002/005 wait on the Dokimos template",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-08T13:57:17.174Z",
+      "updatedAt": "2026-12-08T13:57:25.632Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }

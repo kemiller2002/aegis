@@ -3,12 +3,16 @@ name: Build and test
 on:
   pull_request:
   push:
+    branches: [main]
 
 permissions:
   contents: read
 
+# One group per ref (CIP-001, R7-REM-004: a per-commit group on main starved
+# Rehearsal 6). Main is never cancelled: one run proceeds and at most the
+# newest commit waits. Branches and pull requests cancel superseded runs.
 concurrency:
-  group: build-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && format('main-{0}', github.sha) || github.ref }}
+  group: build-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:

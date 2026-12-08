@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-08T10:40:29Z",
+  "updatedAt": "2026-12-08T13:57:25.632Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5337,6 +5337,47 @@
         }
       },
       "completedAt": "2026-12-08T10:40:29Z"
+    },
+    {
+      "id": "WI-0016",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/build.yml"
+        },
+        {
+          "type": "tests",
+          "path": "docs/evidence/WI-0016-ci-policy.txt"
+        }
+      ],
+      "updatedAt": "2026-12-08T13:57:25.632Z",
+      "telemetryExecutionIds": [
+        "EXE-20261208T135718779Z-d8b4ea35"
+      ],
+      "latestCheckpoint": {
+        "id": "5328dd741cc5cbc27367f53e",
+        "recordedAt": "2026-12-08T13:57:23.659Z",
+        "executionId": "EXE-20261208T135718779Z-d8b4ea35",
+        "repository": "aegis",
+        "branch": "claude/echelon-portfolio-completion-h5t2hb",
+        "commit": "fc2939b597892c4346d6f3c9fea0c036d10d8b51",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/echelon-portfolio-completion-h5t2hb",
+        "remoteCommit": "fc2939b597892c4346d6f3c9fea0c036d10d8b51",
+        "summary": "Workflows conform except Dokimos-managed dokimos.yml",
+        "nextAction": "PR, CI green, merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-08T13:57:25.632Z"
     }
   ]
 }
