@@ -3836,10 +3836,10 @@
       "description": "Name every external GitHub Action by commit instead of a movable tag.",
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-27T21:30:06.000Z",
-      "updatedAt": "2026-12-27T21:30:07.000Z",
+      "updatedAt": "2026-12-27T21:31:07.000Z",
       "createdBy": "claude-code",
       "createdByActor": {
         "kind": "agent",

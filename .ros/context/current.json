@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-27T21:30:07.000Z",
+  "updatedAt": "2026-12-27T21:31:07.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5423,33 +5423,43 @@
     {
       "id": "WI-0018",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-27T21:30:07.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/publish-nuget.yml"
+        },
+        {
+          "type": "tests",
+          "path": "docs/evidence/WI-0018-action-pins.txt"
+        }
+      ],
+      "updatedAt": "2026-12-27T21:31:07.000Z",
       "telemetryExecutionIds": [
         "EXE-20261227T213008379Z-6da1c324"
       ],
       "latestCheckpoint": {
-        "id": "06365ec16ead9be6f3d617f7",
-        "recordedAt": "2026-12-27T21:30:11.000Z",
+        "id": "4c5084768b491309d8149130",
+        "recordedAt": "2026-12-27T21:31:05.000Z",
         "executionId": "EXE-20261227T213008379Z-6da1c324",
         "repository": "aegis",
         "branch": "claude/pin-actions",
-        "commit": "ea4c93557a792d70cbddddd8620f99b839b259fd",
+        "commit": "cee3bf07a8f651cdfa46d79dbd63501c5fcb8f4a",
         "remote": {
           "name": "origin",
           "url": "https://github.com/kemiller2002/aegis"
         },
         "remoteBranch": "claude/pin-actions",
-        "remoteCommit": "ea4c93557a792d70cbddddd8620f99b839b259fd",
-        "summary": "Pin workflow actions to commits: applied and pushed",
+        "remoteCommit": "cee3bf07a8f651cdfa46d79dbd63501c5fcb8f4a",
+        "summary": "Actions pinned; pins checked against upstream tags",
         "nextAction": "Complete",
         "verification": {
           "status": "verified",
           "mechanism": "git-remote-observation"
         }
-      }
+      },
+      "completedAt": "2026-12-27T21:31:07.000Z"
     }
   ]
 }
