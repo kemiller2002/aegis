@@ -105,6 +105,14 @@ module Diagnostics =
                     | CausedByException detail -> CausedByException(exportDetail rules detail)
                     | CausedByFault inner -> CausedByFault(exportFault rules inner)) }
 
+    let private exportAttempt rules (attempt: RecoveryAttempt) =
+        { attempt with
+            Outcome =
+                match attempt.Outcome with
+                | FailedWith reason -> FailedWith(Redaction.exceptionText rules reason)
+                | Succeeded
+                | AwaitingVerification -> attempt.Outcome }
+
     /// Export applies redaction after all aggregation and immediately before
     /// output, so a bundle can never become a way around sink redaction.
     /// Requirement: additional 40.
@@ -117,7 +125,8 @@ module Diagnostics =
         { bundle with
             Faults = bundle.Faults |> List.map (exportFault rules)
             Breadcrumbs = bundle.Breadcrumbs |> List.map (exportCrumb rules)
-            Configuration = redactedConfiguration }
+            Configuration = redactedConfiguration
+            RecoveryAttempts = bundle.RecoveryAttempts |> List.map (exportAttempt rules) }
 
     /// Whether anything in a bundle still carries a value that should have
     /// been removed. A redacted entry keeps its key with the placeholder --
@@ -165,4 +174,12 @@ module Diagnostics =
         let fromConfig =
             bundle.Configuration |> Map.map (fun _ v -> Public v) |> offending
 
-        fromFaults @ fromCrumbs @ fromConfig
+        let fromAttempts =
+            bundle.RecoveryAttempts
+            |> List.collect (fun attempt ->
+                match attempt.Outcome with
+                | FailedWith reason -> offendingText "recovery.failedWith" reason
+                | Succeeded
+                | AwaitingVerification -> [])
+
+        fromFaults @ fromCrumbs @ fromConfig @ fromAttempts

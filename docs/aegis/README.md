@@ -204,11 +204,14 @@ written as `[redacted]`:
 
 - `technicalDetails`, whoever set it;
 - `message` on every exception in the cause chain;
-- `message` on a `SinkFailed` event.
+- `message` on a `SinkFailed` event;
+- the reason a recovery attempt failed, in an export.
 
 The exception types, the fault code and the context stay. An export also keeps
-the stack frames, without any message lines, and always drops
-`TechnicalDetails`. The `Fault` value returned to your code is unchanged, and
+the stack frames without the message lines, and always drops
+`TechnicalDetails`. If you fill `StackTrace` from `ex.ToString()`, a message
+line that is itself written like a frame is kept; Aegis fills it from
+`ex.StackTrace`, which holds no message. The `Fault` value returned to your code is unchanged, and
 fingerprints do not depend on message text.
 
 To keep the text, opt in by name:
@@ -220,8 +223,8 @@ let config = { config with Rules = Redaction.keepExceptionText config.Rules }
 The text is then stored as it was written: no rule filters inside it.
 
 Text your application writes itself is not checked: `UserMessage`, breadcrumb
-messages, and the reasons on recovery, suppression, reopening, quarantine and
-dead-letter events. Do not copy an exception message into these. A sink's own
+messages, the `SinkHealth` values in an export bundle, and the reasons on
+recovery, suppression, reopening, quarantine and dead-letter events. Do not copy an exception message into these. A sink's own
 failure message also goes unfiltered to `Fallback`, which `forCommandLine`
 sends to standard error.
 

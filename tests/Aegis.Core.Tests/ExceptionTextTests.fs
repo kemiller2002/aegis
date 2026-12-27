@@ -218,3 +218,32 @@ let ``opting in to exception text leaves every other rule in force`` () =
     let rules = Redaction.keepExceptionText Redaction.defaultRules
     let redacted = Redaction.apply rules (Map [ "password", Public marker; "note", Secret marker ])
     Assert.All(redacted.Values, (fun value -> Assert.Equal(Redaction.Placeholder, value)))
+
+[<Fact>]
+let ``the reason a recovery attempt failed is exception text`` () =
+    let attempt =
+        { Action = NoRecovery
+          AttemptNumber = 1
+          Actor = Application
+          Timestamp = at
+          CorrelationId = CorrelationId "C1"
+          Outcome = FailedWith marker }
+
+    let bundle = { bundleOf [] with RecoveryAttempts = [ attempt ] }
+    let exported = Diagnostics.export Redaction.defaultRules bundle
+
+    Assert.DoesNotContain(marker, rendered exported)
+    Assert.Equal(FailedWith Redaction.Placeholder, exported.RecoveryAttempts.Head.Outcome)
+    Assert.Equal<(string * string) list>([ "recovery.failedWith", marker ], Diagnostics.leaks Redaction.defaultRules bundle)
+    Assert.Empty(Diagnostics.leaks Redaction.defaultRules exported)
+
+    let kept = Redaction.keepExceptionText Redaction.defaultRules
+    Assert.Equal(FailedWith marker, (Diagnostics.export kept bundle).RecoveryAttempts.Head.Outcome)
+
+[<Fact>]
+let ``a long line that is almost a frame is judged quickly`` () =
+    // With backtracking this line took about a minute.
+    let line = "at " + String.replicate 2700 "() in " + "!"
+    let work = Threading.Tasks.Task.Run(fun () -> Redaction.stackFrames Redaction.defaultRules line)
+    Assert.True(work.Wait(TimeSpan.FromSeconds 10.0), "stackFrames did not finish in 10 seconds")
+    Assert.Equal("", work.Result)

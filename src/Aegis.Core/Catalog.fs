@@ -263,7 +263,7 @@ module Catalog =
               Guidance =
                 guidance
                     [ "an unexpected status or payload shape"; "an API change"; "an unrecognized exception at the integration boundary" ]
-                    [ "the technical details and exception chain on the fault" ]
+                    [ "the technical details and exception chain on the fault; stored events keep the exception types, and keep the text only if you opted in with Redaction.keepExceptionText" ]
                     [ "repeat the request manually against the API, read-only" ]
                     [ Recovery.CanReprocess ]
                     [] }

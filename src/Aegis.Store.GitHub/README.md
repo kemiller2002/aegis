@@ -21,7 +21,8 @@ dotnet add package EchelonFoundry.Aegis.Store.GitHub
   with `Aegis.Core`'s sink runtime.
 - **No event is lost in an outage.** A write the store could not make is
   queued, or counted in the queue's `Dropped` when the queue is full, however
-  many fail at once. The sink updates the queue under `lock queue`; code that
+  many fail at once. A single write refused as a `Conflict` is returned to the
+  caller instead. The sink updates the queue under `lock queue`; code that
   replaces the queue's value, such as after a drain, must hold the same lock
   and keep events queued since the drain began.
 - **Idempotent replay.** Events are stored and queued under the event id

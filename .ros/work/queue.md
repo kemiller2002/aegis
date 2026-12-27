@@ -211,3 +211,4 @@
 | WI-0017 | Upgrade Dokimos 0.11.1 -> 0.13.0 (CI-policy-conformant managed workflow; git HEAD verification candidate) | complete |  | medium |
 | WI-0018 | Pin workflow actions to commits | complete |  | medium |
 | WI-0019 | Keep exception text out of sinks and exports; classify GitHub 403 limits; make offline queueing atomic | complete |  | medium |
+| WI-0020 | Redact failed recovery reasons in exports and bound the stack-frame check | ready |  | medium |

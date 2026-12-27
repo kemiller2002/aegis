@@ -56,11 +56,14 @@ module Redaction =
     let private frame =
         Text.RegularExpressions.Regex(
             @"^\s*(at .+\(.*\)( in .+:line \d+| \[0x[0-9a-fA-F]+\] in <[^>]*>:\d+| \+ 0x[0-9a-fA-F]+)?|--- End of [a-z ]+ ---)?\s*$",
+            // A trace can hold any text, so matching takes linear time.
             Text.RegularExpressions.RegexOptions.CultureInvariant
+            ||| Text.RegularExpressions.RegexOptions.NonBacktracking
         )
 
     /// A stack trace reduced to its frames. A trace filled from
-    /// `ex.ToString()` also carries the message, which is removed here.
+    /// `ex.ToString()` also carries the message, which is removed here, except
+    /// for a message line that is itself written like a frame.
     let stackFrames (rules: Rule list) (stackTrace: string) =
         if keepsExceptionText rules then
             stackTrace
