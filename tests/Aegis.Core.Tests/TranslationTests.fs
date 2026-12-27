@@ -37,6 +37,61 @@ let ``a too-many-requests status becomes RateLimited carrying retry-after`` () =
     Assert.Equal(Some(GitHubFailure.RateLimited retryAfter), GitHubFailure.ofStatus "aegis" 429 retryAfter)
 
 [<Fact>]
+let ``a 403 with a retry time is a rate limit, not a sign-in failure`` () =
+    // GitHub answers either 403 or 429 when a limit is reached.
+    let retryAfter = Some(TimeSpan.FromSeconds 60.)
+    let failure = GitHubFailure.ofStatus "aegis" 403 retryAfter
+    Assert.Equal(Some(GitHubFailure.RateLimited retryAfter), failure)
+    Assert.Equal(Some(Retry(3, Fixed(TimeSpan.FromSeconds 60.))), failure |> Option.map GitHubFailure.recovery)
+
+let private limits: GitHubFailure.Limits =
+    { RetryAfter = None
+      Remaining = None
+      ResetsAfter = None }
+
+[<Theory>]
+[<InlineData(403)>]
+[<InlineData(429)>]
+let ``no remaining quota is a rate limit that waits for the reset`` status =
+    let spent = { limits with Remaining = Some 0; ResetsAfter = Some(TimeSpan.FromMinutes 5.) }
+
+    Assert.Equal(
+        Some(GitHubFailure.RateLimited(Some(TimeSpan.FromMinutes 5.))),
+        GitHubFailure.ofResponse "aegis" status spent
+    )
+
+    // The server's own retry time wins over the reset time.
+    Assert.Equal(
+        Some(GitHubFailure.RateLimited(Some(TimeSpan.FromSeconds 60.))),
+        GitHubFailure.ofResponse "aegis" status { spent with RetryAfter = Some(TimeSpan.FromSeconds 60.) }
+    )
+
+[<Fact>]
+let ``a spent quota without any time, or with a reset already past, is still a rate limit`` () =
+    let spent = { limits with Remaining = Some 0 }
+    Assert.Equal(Some(GitHubFailure.RateLimited None), GitHubFailure.ofResponse "aegis" 403 spent)
+
+    Assert.Equal(
+        Some(GitHubFailure.RateLimited(Some TimeSpan.Zero)),
+        GitHubFailure.ofResponse "aegis" 403 { spent with ResetsAfter = Some(TimeSpan.FromSeconds -3.) }
+    )
+
+[<Fact>]
+let ``a 403 with quota left stays a sign-in failure`` () =
+    let refused = { limits with Remaining = Some 41; ResetsAfter = Some(TimeSpan.FromMinutes 5.) }
+    Assert.Equal(Some GitHubFailure.AuthenticationFailed, GitHubFailure.ofResponse "aegis" 403 refused)
+
+[<Fact>]
+let ``a spent quota does not turn other statuses into rate limits`` () =
+    let spent = { limits with Remaining = Some 0 }
+    Assert.Equal(None, GitHubFailure.ofResponse "aegis" 200 spent)
+    Assert.Equal(Some GitHubFailure.AuthenticationFailed, GitHubFailure.ofResponse "aegis" 401 spent)
+
+[<Fact>]
+let ``a 401 stays a sign-in failure even with a retry time`` () =
+    Assert.Equal(Some GitHubFailure.AuthenticationFailed, GitHubFailure.ofStatus "aegis" 401 (Some(TimeSpan.FromSeconds 60.)))
+
+[<Fact>]
 let ``a conflict status becomes Conflict`` () =
     Assert.Equal(Some(GitHubFailure.Conflict "aegis"), GitHubFailure.ofStatus "aegis" 409 None)
 
