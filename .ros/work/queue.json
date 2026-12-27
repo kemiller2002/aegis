@@ -3857,10 +3857,10 @@
       "description": "Exception text bypasses redaction into every sink and survives the safe export. A GitHub 403 for a rate limit is classified as a sign-in failure. Concurrent failed writes can be lost from the offline queue.",
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-27T23:24:29.000Z",
-      "updatedAt": "2026-12-27T23:24:29.000Z",
+      "updatedAt": "2026-12-27T23:31:07.000Z",
       "createdBy": "claude-code",
       "createdByActor": {
         "kind": "agent",

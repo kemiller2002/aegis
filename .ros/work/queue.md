@@ -210,4 +210,4 @@
 | WI-0016 | Conform Aegis workflows to Conditor CI policy: per-ref main concurrency group (CIP-001, R7-REM-004), push filtered to main (CIP-006), publish job timeouts (CIP-005); dokimos.yml CIP-002/005 wait on the Dokimos template | complete |  | medium |
 | WI-0017 | Upgrade Dokimos 0.11.1 -> 0.13.0 (CI-policy-conformant managed workflow; git HEAD verification candidate) | complete |  | medium |
 | WI-0018 | Pin workflow actions to commits | complete |  | medium |
-| WI-0019 | Keep exception text out of sinks and exports; classify GitHub 403 limits; make offline queueing atomic | ready |  | medium |
+| WI-0019 | Keep exception text out of sinks and exports; classify GitHub 403 limits; make offline queueing atomic | complete |  | medium |
