@@ -19,6 +19,11 @@ dotnet add package EchelonFoundry.Aegis.Store.GitHub
   its own — you supply whatever client you already use to talk to GitHub.
 - **An async sink.** It advertises batch support and integrates directly
   with `Aegis.Core`'s sink runtime.
+- **No event is lost in an outage.** A write the store could not make is
+  queued, or counted in the queue's `Dropped` when the queue is full, however
+  many fail at once. The sink updates the queue under `lock queue`; code that
+  replaces the queue's value, such as after a drain, must hold the same lock
+  and keep events queued since the drain began.
 - **Idempotent replay.** Events are stored and queued under the event id
   inside their payload. Re-appending the identical record succeeds without
   writing, so a batch that half-committed completes on replay; a different

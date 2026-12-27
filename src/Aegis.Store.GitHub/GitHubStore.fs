@@ -214,18 +214,35 @@ module GitHubStore =
         | Ok indexed -> indexed.EventId
         | Result.Error _ -> nextId ()
 
+    /// Queue events that could not be stored. Writes fail concurrently, so
+    /// the read and the write of the shared queue are one step under a lock:
+    /// each event ends queued, or counted in `Dropped`. Requirement: core 7.
+    let private defer (queue: Offline.Queue ref) (items: (EventId * string) list) =
+        lock queue (fun () ->
+            queue.Value <- items |> List.fold (fun pending (id, payload) -> Offline.enqueue id payload pending) queue.Value)
+
+    /// A store that raises has failed to store, exactly as one that says so.
+    let private answered (append: unit -> Async<Result<unit, Store.Failure>>) =
+        async {
+            match! async.Delay append |> Async.Catch with
+            | Choice1Of2 outcome -> return outcome
+            | Choice2Of2 ex -> return Result.Error(Store.Unavailable ex.Message)
+        }
+
     /// A sink that writes through the store, queueing when the store is
     /// unavailable so a transient outage defers rather than loses events.
     /// Events are stored and queued under the id inside their payload, so a
     /// deferred or partly committed write replays idempotently.
-    /// Asynchronous throughout: nothing here blocks the caller.
+    /// Asynchronous throughout: no write waits on another's delivery.
+    /// The sink updates `queue` while holding `lock queue`; an application
+    /// that replaces its value must do the same.
     /// Requirements: logging 15, 18, 19, 20, 32.
     let sink (store: Store.T) (level: Sinks.Level) (queue: Offline.Queue ref) (nextId: unit -> EventId) =
         let writeOne payload =
             async {
                 let eventId = eventIdOf nextId payload
 
-                match! store.Append eventId payload with
+                match! answered (fun () -> store.Append eventId payload) with
                 | Ok () -> return ()
                 | Result.Error (Store.Conflict path) ->
                     // Abnormal: a different record already holds this
@@ -234,7 +251,7 @@ module GitHubStore =
                 | Result.Error failure ->
                     // Defer rather than lose it, then tell the runtime this
                     // sink did not persist.
-                    queue.Value <- Offline.enqueue eventId payload queue.Value
+                    defer queue [ eventId, payload ]
                     return failwith $"deferred: {failure}"
             }
 
@@ -252,14 +269,12 @@ module GitHubStore =
                 async {
                     let items = payloads |> List.map (fun payload -> eventIdOf nextId payload, payload)
 
-                    match! store.AppendBatch items with
+                    match! answered (fun () -> store.AppendBatch items) with
                     | Ok () -> return ()
                     | Result.Error failure ->
                         // The whole batch is queued under its own ids. Any
                         // part that did commit is recognised on replay and
                         // not written twice.
-                        for id, payload in items do
-                            queue.Value <- Offline.enqueue id payload queue.Value
-
+                        defer queue items
                         return failwith $"deferred batch: {failure}"
                 }) }
