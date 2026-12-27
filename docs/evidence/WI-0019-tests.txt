@@ -1,0 +1,16 @@
+WI-0019 test evidence, 2026-12-27T23:30:57.000Z
+
+Command: dotnet test Aegis.sln -c Release (SDK 10.0.405, rolled forward)
+
+Before any change:            341 of 341 and 8 of 8 passed.
+First 17 new tests, old code: 15 failed, 2 passed (2 are controls).
+After the fix:                370 of 370 and 8 of 8 passed (29 new test cases).
+
+Offline queue with a store that always fails, after the fix:
+4000 writes, 100 at once: queued 4000, dropped 0, lost 0
+20000 writes, 500 at once: queued 20000, dropped 0, lost 0
+
+Three existing tests asserted that exception text is in the payload. Their
+assertions are unchanged; their configuration now opts in to exception text.
+
+Not run: the build on the declared .NET 8 SDK, which is not installed here. CI runs it.

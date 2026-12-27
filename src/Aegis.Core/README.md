@@ -49,6 +49,8 @@ the other.
 - **Short-lived processes:** `Aegis.forCommandLine config` awaits delivery
   and writes sink failures to stderr; or call `Aegis.flush timeout` before
   exit. The default stays `Detached` for long-running hosts.
+- **Exception text stays out of sinks and exports** unless you opt in with
+  `Redaction.keepExceptionText`. Exception types, codes and context remain.
 - `Catalog.builtIn` covers every `AEGIS.*` code the library raises.
 
 See [Explicit failure semantics](https://github.com/kemiller2002/aegis/blob/main/docs/aegis/README.md#explicit-failure-semantics)

@@ -11,6 +11,18 @@ related_documents:
   - docs/aegis/REQUIREMENTS-STATUS.md
   - docs/aegis/PUBLISHING.md
 tags: [aegis, documentation, agents]
+provenance:
+  contributions:
+    EXE-20261227T232431571Z-ac2d7cbe:
+      operations: [modified]
+      at: 2026-12-27T23:30:57.059Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Exception text is redacted by default; GitHub 403 rate limits"
 ---
 
 # Agent integration guide
@@ -188,6 +200,9 @@ network — see core 27 (deterministic testability with replaceable sinks).
       `Translation.Mapping` rather than classifying at every call site.
 - [ ] Nothing sensitive (tokens, PII) reaches `Context` unredacted — check
       against [`Redaction.defaultRules`](README.md#redaction) or add a rule.
+- [ ] No exception message is copied into `UserMessage`, a breadcrumb message
+      or an event reason. Aegis leaves out exception text only where it writes
+      it itself.
 
 ## Further reading
 

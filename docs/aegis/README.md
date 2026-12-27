@@ -37,6 +37,16 @@ provenance:
         model: unknown
         runtime: claude-code
       reason: "Aegis 2.0.2: detached capture makes no blocking wait"
+    EXE-20261227T232431571Z-ac2d7cbe:
+      operations: [modified]
+      at: 2026-12-27T23:30:55.802Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Exception text is redacted by default; GitHub 403 rate limits"
 ---
 
 # Using Aegis
@@ -172,7 +182,48 @@ let ofException (ex: exn) =
 
 Translation never discards the original: the exception type, message, stack
 trace and inner exception are preserved as the fault's `Cause`, kept apart
-from anything a user sees.
+from anything a user sees. The text is left out when the fault is written to a
+sink or exported; see [Redaction](#redaction).
+
+A GitHub 403 is either a refusal or a rate limit. `GitHubFailure.ofStatus`
+reads it as a limit when there is a retry time. `GitHubFailure.ofResponse`
+also takes the remaining quota and the time until it resets, so prefer it where
+those headers are available. A secondary limit that sends neither header cannot
+be told from a refusal and is reported as one.
+
+## Redaction
+
+Redaction runs before any sink sees an event, and again in
+`Diagnostics.export`. A value is replaced with `[redacted]` when its key
+matches a rule (`Redaction.defaultRules` covers credential words; add your own
+with `Redaction.withRule`) or when it is classified `Sensitive` or `Secret`.
+
+**Exception text is left out by default.** An exception message can hold an
+address, a query string or a credential, and no key says so. These fields are
+written as `[redacted]`:
+
+- `technicalDetails`, whoever set it;
+- `message` on every exception in the cause chain;
+- `message` on a `SinkFailed` event.
+
+The exception types, the fault code and the context stay. An export also keeps
+the stack frames, without any message lines, and always drops
+`TechnicalDetails`. The `Fault` value returned to your code is unchanged, and
+fingerprints do not depend on message text.
+
+To keep the text, opt in by name:
+
+```fsharp
+let config = { config with Rules = Redaction.keepExceptionText config.Rules }
+```
+
+The text is then stored as it was written: no rule filters inside it.
+
+Text your application writes itself is not checked: `UserMessage`, breadcrumb
+messages, and the reasons on recovery, suppression, reopening, quarantine and
+dead-letter events. Do not copy an exception message into these. A sink's own
+failure message also goes unfiltered to `Fallback`, which `forCommandLine`
+sends to standard error.
 
 ## Explicit failure semantics
 

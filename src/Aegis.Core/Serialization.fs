@@ -130,7 +130,7 @@ module Serialization =
             w.WriteStartObject()
             w.WriteString("kind", "exception")
             w.WriteString("exceptionType", detail.ExceptionType)
-            w.WriteString("message", detail.Message)
+            w.WriteString("message", Redaction.exceptionText rules detail.Message)
             match detail.Inner with
             | Some inner ->
                 w.WritePropertyName "inner"
@@ -163,7 +163,8 @@ module Serialization =
         | SinkFailed (sinkName, code, message) ->
             writer.WriteString("sink", sinkName)
             writer.WriteString("code", code.Value)
-            writer.WriteString("message", message)
+            // The text of the sink's own exception.
+            writer.WriteString("message", Redaction.exceptionText rules message)
         | FaultRecorded fault
         | FaultSuppressed (fault, _) ->
             writer.WriteString("faultId", fault.Id.Value)
@@ -197,7 +198,8 @@ module Serialization =
                 writer.WriteEndArray()
             writer.WriteString("userMessage", fault.UserMessage)
             match fault.TechnicalDetails with
-            | Some d -> writer.WriteString("technicalDetails", d)
+            // Usually an exception's message, or a typed failure carrying one.
+            | Some d -> writer.WriteString("technicalDetails", Redaction.exceptionText rules d)
             | None -> ()
 
             match ev with
