@@ -209,3 +209,4 @@
 | WI-0015 | Contribution provenance AEG-PROV-001..012 (PR #3) blocked on Praxis PR #78 merging praxis.provenance/1 rev 1.2; then rebase, re-vendor fixtures, fix DF-ROS-2026-A037 reference, release 2.1.0. PR #4 superseded by #3 (Praxis #81 closed obsolete); harvest its compatibility and C# tests | captured |  | medium |
 | WI-0016 | Conform Aegis workflows to Conditor CI policy: per-ref main concurrency group (CIP-001, R7-REM-004), push filtered to main (CIP-006), publish job timeouts (CIP-005); dokimos.yml CIP-002/005 wait on the Dokimos template | complete |  | medium |
 | WI-0017 | Upgrade Dokimos 0.11.1 -> 0.13.0 (CI-policy-conformant managed workflow; git HEAD verification candidate) | complete |  | medium |
+| WI-0018 | Pin workflow actions to commits | complete |  | medium |
