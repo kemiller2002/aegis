@@ -3878,10 +3878,10 @@
       "description": "Exports kept the reason a recovery attempt failed, and one long line could stall the stack-frame check for a minute.",
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-27T23:51:32.000Z",
-      "updatedAt": "2026-12-27T23:51:33.000Z",
+      "updatedAt": "2026-12-27T23:51:38.000Z",
       "createdBy": "claude-code",
       "createdByActor": {
         "kind": "agent",
