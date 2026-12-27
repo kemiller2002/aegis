@@ -5429,7 +5429,27 @@
       "updatedAt": "2026-12-27T21:30:07.000Z",
       "telemetryExecutionIds": [
         "EXE-20261227T213008379Z-6da1c324"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "06365ec16ead9be6f3d617f7",
+        "recordedAt": "2026-12-27T21:30:11.000Z",
+        "executionId": "EXE-20261227T213008379Z-6da1c324",
+        "repository": "aegis",
+        "branch": "claude/pin-actions",
+        "commit": "ea4c93557a792d70cbddddd8620f99b839b259fd",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/pin-actions",
+        "remoteCommit": "ea4c93557a792d70cbddddd8620f99b839b259fd",
+        "summary": "Pin workflow actions to commits: applied and pushed",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
     }
   ]
 }
