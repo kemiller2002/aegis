@@ -29,6 +29,7 @@
     <Compile Include="FailureSemanticsTests.fs" />
     <Compile Include="RecoveryTerminalTests.fs" />
     <Compile Include="CatalogCoverageTests.fs" />
+    <Compile Include="ExceptionTextTests.fs" />
   </ItemGroup>
 
   <!-- Test-only dependencies. The core itself stays dependency-free

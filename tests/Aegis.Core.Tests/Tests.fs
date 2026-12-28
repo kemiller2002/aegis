@@ -145,7 +145,9 @@ let ``causal chain is preserved rather than flattened`` () =
     let inner = Exception "HTTP timeout"
     let outer = Exception("GitHub file load failed", inner)
     let collector = Sinks.Collector()
-    let config = configWith [ collector.Sink() ]
+    let recorded = configWith [ collector.Sink() ]
+    // The assertion reads the exception's text, which is recorded only on request.
+    let config = { recorded with Rules = Redaction.keepExceptionText recorded.Rules }
     let scope = Aegis.scope config "Chrona.TimeEntry.Load" Map.empty
     Aegis.report config (FaultRecorded(classify scope outer)) |> ignore
     let payload = List.head collector.Events

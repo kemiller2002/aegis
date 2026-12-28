@@ -33,6 +33,43 @@ module Redaction =
     /// remove the defaults. Requirements: core 12, logging 21.
     let withRule rule rules = rule :: rules
 
+    [<Literal>]
+    let private KeepExceptionTextRule = "aegis:keep-exception-text"
+
+    /// Opt in to recording exception text as it was written. Exception text
+    /// can hold an address, a query string or a credential, and no rule
+    /// filters inside it, so it is left out unless an application adds this.
+    /// Every other rule still applies. Requirements: core 12; logging 21.
+    let keepExceptionText (rules: Rule list) =
+        withRule
+            { Name = KeepExceptionTextRule
+              AppliesTo = fun _ -> false }
+            rules
+
+    let keepsExceptionText (rules: Rule list) =
+        rules |> List.exists (fun rule -> rule.Name = KeepExceptionTextRule)
+
+    /// Free text that came, or may have come, from an exception.
+    let exceptionText (rules: Rule list) (text: string) =
+        if keepsExceptionText rules then text else Placeholder
+
+    let private frame =
+        Text.RegularExpressions.Regex(
+            @"^\s*(at .+\(.*\)( in .+:line \d+| \[0x[0-9a-fA-F]+\] in <[^>]*>:\d+| \+ 0x[0-9a-fA-F]+)?|--- End of [a-z ]+ ---)?\s*$",
+            // A trace can hold any text, so matching takes linear time.
+            Text.RegularExpressions.RegexOptions.CultureInvariant
+            ||| Text.RegularExpressions.RegexOptions.NonBacktracking
+        )
+
+    /// A stack trace reduced to its frames. A trace filled from
+    /// `ex.ToString()` also carries the message, which is removed here, except
+    /// for a message line that is itself written like a frame.
+    let stackFrames (rules: Rule list) (stackTrace: string) =
+        if keepsExceptionText rules then
+            stackTrace
+        else
+            stackTrace.Split '\n' |> Array.filter frame.IsMatch |> String.concat "\n"
+
     let private ruleHit rules key =
         rules |> List.tryFind (fun r -> r.AppliesTo key)
 

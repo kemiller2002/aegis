@@ -214,7 +214,9 @@ let private classify (scope: Scope) (ex: exn) =
 let ``the top-level guard records what reaches it`` () =
     // Requirement: additional 22.
     let collector = Sinks.Collector()
-    let config = configWith [ collector.Sink() ]
+    let recorded = configWith [ collector.Sink() ]
+    // The assertion reads the exception's text, which is recorded only on request.
+    let config = { recorded with Rules = Redaction.keepExceptionText recorded.Rules }
     let scope = Aegis.scope config "Chrona.CommandLoop" Map.empty
 
     Aegis.guard config scope classify (fun () -> failwith "nothing else caught this")
@@ -271,7 +273,9 @@ let ``a successful top-level operation records nothing`` () =
 [<Fact>]
 let ``the async top-level guard behaves the same way`` () =
     let collector = Sinks.Collector()
-    let config = configWith [ collector.Sink() ]
+    let recorded = configWith [ collector.Sink() ]
+    // The assertion reads the exception's text, which is recorded only on request.
+    let config = { recorded with Rules = Redaction.keepExceptionText recorded.Rules }
     let scope = Aegis.scope config "Chrona.IntegrationProcessor" Map.empty
 
     Aegis.guardAsync config scope classify (fun () -> async { return failwith "async boom" })

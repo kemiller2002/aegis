@@ -405,6 +405,82 @@ let ``a deferred batch is queued under the payload ids so its replay is idempote
     Assert.Equal(2, fake.Files.Count)
     Assert.Equal(0, minted.Value)
 
+// --------------------------------------- concurrent failures (core 7; logging 34)
+
+let private unavailable: Store.T =
+    { Append = fun _ _ -> async { return Result.Error(Store.Unavailable "down") }
+      AppendBatch = fun _ -> async { return Result.Error(Store.Unavailable "down") }
+      Query = fun _ -> async { return Ok [] } }
+
+let private attemptAll (degree: int) (writes: Async<unit> list) =
+    let outcomes =
+        writes
+        |> List.map Async.Catch
+        |> fun attempts -> Async.Parallel(attempts, degree)
+        |> Async.RunSynchronously
+
+    Assert.All(outcomes, (fun outcome -> Assert.True(outcome.IsChoice2Of2, "a deferred write must still report failure")))
+
+[<Fact>]
+let ``hundreds of writes failing at once all end queued`` () =
+    let total = 5000
+    let queue = ref (Offline.create total)
+    let sink = sink unavailable Sinks.Required queue (fun () -> EventId "MINTED")
+
+    attemptAll 500 [ for n in 1..total -> sink.Write(payloadFor $"01E{n}" "F1" "C" at) ]
+
+    let ids = Offline.pendingIds queue.Value
+    Assert.Equal(total, List.length ids)
+    Assert.Equal(total, ids |> List.distinct |> List.length)
+    Assert.Equal(0, queue.Value.Dropped)
+    // Sequence numbers are what order is rebuilt from, so none may repeat.
+    Assert.Equal(total, queue.Value.Entries |> List.distinctBy (fun e -> e.Sequence) |> List.length)
+
+[<Fact>]
+let ``failed writes beyond the queue's capacity are all counted as dropped`` () =
+    let total, capacity = 5000, 100
+    let queue = ref (Offline.create capacity)
+    let sink = sink unavailable Sinks.Required queue (fun () -> EventId "MINTED")
+
+    attemptAll 500 [ for n in 1..total -> sink.Write(payloadFor $"01E{n}" "F1" "C" at) ]
+
+    Assert.Equal(capacity, Offline.count queue.Value)
+    Assert.Equal(total - capacity, queue.Value.Dropped)
+
+[<Fact>]
+let ``batches failing at once all end queued, each in its own order`` () =
+    let batches, size = 500, 10
+    let queue = ref (Offline.create (batches * size))
+    let sink = sink unavailable Sinks.Required queue (fun () -> EventId "MINTED")
+    let ids batch = [ for n in 1..size -> EventId $"01B{batch}E{n}" ]
+
+    attemptAll
+        500
+        [ for batch in 1..batches ->
+              ids batch |> List.map (fun id -> payloadFor id.Value "F1" "C" at) |> sink.WriteBatch.Value ]
+
+    let pending = Offline.pendingIds queue.Value
+    Assert.Equal(batches * size, List.length pending)
+
+    for batch in 1..batches do
+        let expected = ids batch
+        let wanted = Set.ofList expected
+        Assert.Equal<EventId list>(expected, pending |> List.filter wanted.Contains)
+
+[<Fact>]
+let ``a store that raises instead of answering still ends with the event queued`` () =
+    let raising: Store.T =
+        { unavailable with
+            Append = fun _ _ -> async { return raise (Net.Http.HttpRequestException "reset") }
+            AppendBatch = fun _ -> async { return raise (Net.Http.HttpRequestException "reset") } }
+
+    let queue = ref (Offline.create 10)
+    let sink = sink raising Sinks.Required queue (fun () -> EventId "MINTED")
+
+    attemptAll 1 [ sink.Write(payloadFor "01E1" "F1" "C" at); sink.WriteBatch.Value [ payloadFor "01E2" "F1" "C" at ] ]
+
+    Assert.Equal<EventId list>([ EventId "01E1"; EventId "01E2" ], Offline.pendingIds queue.Value)
+
 [<Fact>]
 let ``queryDetailed returns the readable records and lists the unreadable ones`` () =
     let fake, _ = seeded ()

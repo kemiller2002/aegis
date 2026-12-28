@@ -15,15 +15,24 @@ dotnet add package EchelonFoundry.Aegis.Integration.GitHub
 `GitHubFailure.T` is a closed, typed model of what can go wrong calling
 GitHub — authentication, rate limiting (with the server's retry-after),
 repository-not-found, conflict, timeout, network-unavailable — built with
-`ofStatus` and `ofException` from the raw HTTP response or exception. A
+`ofResponse` (or `ofStatus`) and `ofException` from the raw HTTP response or exception. A
 `Translation.Mapping<GitHubFailure.T>` declares each case's failure domain,
 blast radius, retention and dependencies, so no raw `HttpRequestException`
 or `JsonException` ever crosses into your domain code.
 
 ```fsharp
-match GitHubFailure.ofStatus response with
-| Some failure -> Aegis.report config scope (GitHubFailure.mapping) failure
+let limits : GitHubFailure.Limits =
+    { RetryAfter = retryAfter     // retry-after
+      Remaining = remaining       // x-ratelimit-remaining
+      ResetsAfter = resetsAfter } // time left until x-ratelimit-reset
+
+match GitHubFailure.ofResponse repository status limits with
+| Some failure -> Translation.toFault GitHubFailure.mapping identity application operation context None failure |> handle
 | None -> ()
 ```
+
+GitHub reports a reached limit as 403 or 429. A 403 with a retry time or no
+remaining quota becomes `RateLimited`; any other 403 is a sign-in failure.
+`ofStatus` takes only the retry time.
 
 Source: [github.com/kemiller2002/aegis](https://github.com/kemiller2002/aegis) · License: PolyForm-Noncommercial-1.0.0
