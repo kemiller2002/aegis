@@ -4,7 +4,7 @@
   "repository": "aegis",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-16T17:42:10.734Z",
-  "updatedAt": "2026-12-28T00:12:10.000Z",
+  "updatedAt": "2026-12-28T00:12:15.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -5526,13 +5526,44 @@
     {
       "id": "WI-0021",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-28T00:12:10.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Aegis.Core/Recovery.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Aegis.Core.Tests/RecoveryTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-28T00:12:15.000Z",
       "telemetryExecutionIds": [
         "EXE-20261228T001211204Z-70c49736"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "8883bda677d9629069c23b8c",
+        "recordedAt": "2026-12-28T00:12:13.000Z",
+        "executionId": "EXE-20261228T001211204Z-70c49736",
+        "repository": "aegis",
+        "branch": "claude/record-throwing-recovery",
+        "commit": "60bcd5cde95486de07ce59448d7c83b14a50bc81",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/aegis"
+        },
+        "remoteBranch": "claude/record-throwing-recovery",
+        "remoteCommit": "60bcd5cde95486de07ce59448d7c83b14a50bc81",
+        "summary": "Throwing actions and checks recorded as failed attempts; 375 and 8 tests pass",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-28T00:12:15.000Z",
+      "conclusion": "A recovery action or check that raises is a failed attempt, recorded by exception type; defects and cancellations are still raised."
     }
   ]
 }

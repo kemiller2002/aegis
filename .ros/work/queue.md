@@ -212,6 +212,6 @@
 | WI-0018 | Pin workflow actions to commits | complete |  | medium |
 | WI-0019 | Keep exception text out of sinks and exports; classify GitHub 403 limits; make offline queueing atomic | complete |  | medium |
 | WI-0020 | Redact failed recovery reasons in exports and bound the stack-frame check | complete |  | medium |
-| WI-0021 | Record a recovery action that throws | ready |  | medium |
+| WI-0021 | Record a recovery action that throws | complete |  | medium |
 | WI-0022 | One permanently refused event blocks the offline queue behind it | captured |  | medium |
 | WI-0023 | A stored file with the wrong shape is raised as a programming defect | captured |  | medium |

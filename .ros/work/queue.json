@@ -3899,10 +3899,10 @@
       "description": "Recovery.attempt let an exception from the action or its check escape, so the attempt left no record.",
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-28T00:12:08.000Z",
-      "updatedAt": "2026-12-28T00:12:09.000Z",
+      "updatedAt": "2026-12-28T00:12:15.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
