@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "aegis",
-  "nextSeq": 16,
+  "nextSeq": 25,
   "items": [
     {
       "id": "SDE-INSTALL-1-2-0",
@@ -3886,6 +3886,90 @@
       "createdByActor": {
         "kind": "agent",
         "id": "claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0021",
+      "title": "Record a recovery action that throws",
+      "description": "Recovery.attempt let an exception from the action or its check escape, so the attempt left no record.",
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-12-28T00:12:08.000Z",
+      "updatedAt": "2026-12-28T00:12:15.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0022",
+      "title": "One permanently refused event blocks the offline queue behind it",
+      "description": "Offline.drainAsync stops at the first failure to keep order. An event refused for good, such as Store.Conflict, therefore blocks everything after it. Decide: set it aside with a count, or let write say which failures are permanent.",
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-28T00:12:09.000Z",
+      "updatedAt": "2026-12-28T00:12:09.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0023",
+      "title": "A stored file with the wrong shape is raised as a programming defect",
+      "description": "JsonElement.GetInt32 on a text value raises InvalidOperationException, which isProgrammingDefect re-raises, so bad data ends the process instead of becoming a fault. Decide whether data readers translate it or the rule narrows.",
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-28T00:12:09.000Z",
+      "updatedAt": "2026-12-28T00:12:09.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0024",
+      "title": "A recovery action that ran leaves no record when its check raises a defect or a cancellation",
+      "description": "Recovery.attempt re-raises both, so the caller has no event showing the action ran and could repeat a non-idempotent one as attempt 1. Decide how to hand the record back while still raising.",
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-28T00:27:14.000Z",
+      "updatedAt": "2026-12-28T00:27:14.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
         "provider": "anthropic",
         "model": "unknown",
         "runtime": "claude-code"

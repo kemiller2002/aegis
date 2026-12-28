@@ -134,6 +134,55 @@ let ``a recovery action that fails is recorded as failed`` () =
     | Recovery.Attempt attempted -> Assert.Equal(FailedWith "token endpoint down", attempted.Outcome)
     | other -> failwith $"expected an attempt, got {other}"
 
+[<Fact>]
+let ``a recovery action that throws is recorded as failed`` () =
+    // The attempt was made, so it must leave a record. Requirement: core 7.
+    // The reason names the exception's type only: a reason is stored as
+    // written, and a message may hold an address or a secret.
+    let throws _ : Result<unit, string> = raise (TimeoutException "GET /x?token=MARKER failed")
+
+    match Recovery.attempt allow Application at 1 true throws verified (faultWith Reload IntegrationFailure OperationOnly) with
+    | Recovery.Attempt attempted ->
+        Assert.Equal(FailedWith "the recovery action raised System.TimeoutException", attempted.Outcome)
+        Assert.Equal(2, attempted.Events.Length)
+    | other -> failwith $"expected an attempt, got {other}"
+
+[<Fact>]
+let ``a check that throws after recovery is a failure, not a success`` () =
+    let checkThrows () : bool option = raise (TimeoutException "MARKER")
+
+    match Recovery.attempt allow Application at 1 true succeeds checkThrows (faultWith Reload IntegrationFailure OperationOnly) with
+    | Recovery.Attempt attempted ->
+        Assert.Equal(FailedWith "recovery ran but could not be verified: the check raised System.TimeoutException", attempted.Outcome)
+    | other -> failwith $"expected an attempt, got {other}"
+
+[<Fact>]
+let ``a programming defect or a cancellation inside a recovery action is still raised`` () =
+    // Requirements: core 19, 29.
+    let attemptThrowing (ex: exn) =
+        Recovery.attempt allow Application at 1 true (fun _ -> raise ex) verified (faultWith Reload IntegrationFailure OperationOnly)
+        |> ignore
+
+    Assert.Throws<NullReferenceException>(fun () -> attemptThrowing (NullReferenceException())) |> ignore
+    Assert.Throws<OperationCanceledException>(fun () -> attemptThrowing (OperationCanceledException())) |> ignore
+
+[<Fact>]
+let ``an exception wrapped by waiting on a task is judged and named as itself`` () =
+    // `perform` is synchronous, so an application with async work waits on it.
+    let attemptWaitingOn (ex: exn) =
+        let perform _ =
+            (System.Threading.Tasks.Task.FromException ex).Wait()
+            Ok()
+
+        Recovery.attempt allow Application at 1 true perform verified (faultWith Reload IntegrationFailure OperationOnly)
+
+    match attemptWaitingOn (IO.IOException "MARKER") with
+    | Recovery.Attempt attempted -> Assert.Equal(FailedWith "the recovery action raised System.IO.IOException", attempted.Outcome)
+    | other -> failwith $"expected an attempt, got {other}"
+
+    for silent in [ NullReferenceException() :> exn; OperationCanceledException() ] do
+        Assert.Throws<AggregateException>(fun () -> attemptWaitingOn silent |> ignore) |> ignore
+
 // ------------------------------------------------------------------------ retry
 
 [<Fact>]

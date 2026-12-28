@@ -352,12 +352,15 @@ match Recovery.attempt authority Agent now 1 idempotent perform verify fault wit
     explain reason
 ```
 
-Three rules that are easy to get wrong:
+Four rules that are easy to get wrong:
 
 - **Retry only where repeating is safe.** A failed read may be retried; a
   partially completed write may not. Pass `idempotent` honestly.
 - **Recovery is not successful because it returned.** Supply `verify`; a
   recovery that runs but leaves the condition is a failure.
+- **An action or check that raises is a failed attempt.** It is recorded with
+  the exception's type and without its message. A programming defect or a
+  cancellation is raised again, as at any other boundary.
 - **Manual intervention is never automatic.** It raises an obligation that
   stays visible until discharged.
 
