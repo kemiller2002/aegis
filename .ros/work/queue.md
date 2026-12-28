@@ -215,3 +215,4 @@
 | WI-0021 | Record a recovery action that throws | complete |  | medium |
 | WI-0022 | One permanently refused event blocks the offline queue behind it | captured |  | medium |
 | WI-0023 | A stored file with the wrong shape is raised as a programming defect | captured |  | medium |
+| WI-0024 | A recovery action that ran leaves no record when its check raises a defect or a cancellation | captured |  | medium |

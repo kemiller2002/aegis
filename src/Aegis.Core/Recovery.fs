@@ -162,8 +162,8 @@ module Recovery =
     let private unlessRaised (what: string) (ask: unit -> 'T) : Result<'T, string> =
         try
             Ok(ask ())
-        with ex when not (Exceptions.isProgrammingDefect ex || Exceptions.isCancellation ex) ->
-            Result.Error $"{what} {ex.GetType().FullName}"
+        with ex when not (Exceptions.isProgrammingDefect (Exceptions.waitedFor ex) || Exceptions.isCancellation (Exceptions.waitedFor ex)) ->
+            Result.Error $"{what} {(Exceptions.waitedFor ex).GetType().FullName}"
 
     /// Attempt recovery once.
     ///

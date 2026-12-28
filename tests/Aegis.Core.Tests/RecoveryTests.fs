@@ -166,6 +166,23 @@ let ``a programming defect or a cancellation inside a recovery action is still r
     Assert.Throws<NullReferenceException>(fun () -> attemptThrowing (NullReferenceException())) |> ignore
     Assert.Throws<OperationCanceledException>(fun () -> attemptThrowing (OperationCanceledException())) |> ignore
 
+[<Fact>]
+let ``an exception wrapped by waiting on a task is judged and named as itself`` () =
+    // `perform` is synchronous, so an application with async work waits on it.
+    let attemptWaitingOn (ex: exn) =
+        let perform _ =
+            (System.Threading.Tasks.Task.FromException ex).Wait()
+            Ok()
+
+        Recovery.attempt allow Application at 1 true perform verified (faultWith Reload IntegrationFailure OperationOnly)
+
+    match attemptWaitingOn (IO.IOException "MARKER") with
+    | Recovery.Attempt attempted -> Assert.Equal(FailedWith "the recovery action raised System.IO.IOException", attempted.Outcome)
+    | other -> failwith $"expected an attempt, got {other}"
+
+    for silent in [ NullReferenceException() :> exn; OperationCanceledException() ] do
+        Assert.Throws<AggregateException>(fun () -> attemptWaitingOn silent |> ignore) |> ignore
+
 // ------------------------------------------------------------------------ retry
 
 [<Fact>]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "aegis",
-  "nextSeq": 24,
+  "nextSeq": 25,
   "items": [
     {
       "id": "SDE-INSTALL-1-2-0",
@@ -3945,6 +3945,27 @@
       "attachments": [],
       "createdAt": "2026-12-28T00:12:09.000Z",
       "updatedAt": "2026-12-28T00:12:09.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0024",
+      "title": "A recovery action that ran leaves no record when its check raises a defect or a cancellation",
+      "description": "Recovery.attempt re-raises both, so the caller has no event showing the action ran and could repeat a non-idempotent one as attempt 1. Decide how to hand the record back while still raising.",
+      "tags": [],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-12-28T00:27:14.000Z",
+      "updatedAt": "2026-12-28T00:27:14.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

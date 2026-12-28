@@ -36,3 +36,10 @@ module internal Exceptions =
         match ex with
         | :? OperationCanceledException -> not (isTimeout ex)
         | _ -> false
+
+    /// The exception a task failed with, when `Wait` or `Result` wrapped it.
+    /// Several failures at once stay as they are: none of them is the one.
+    let rec waitedFor (ex: exn) =
+        match ex with
+        | :? AggregateException as wrapped when wrapped.InnerExceptions.Count = 1 -> waitedFor wrapped.InnerExceptions[0]
+        | _ -> ex
