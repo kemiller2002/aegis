@@ -37,6 +37,7 @@
     <Compile Include="Offline.fs" />
     <Compile Include="Store.fs" />
     <Compile Include="Translation.fs" />
+    <Compile Include="Exceptions.fs" />
     <Compile Include="Recovery.fs" />
     <Compile Include="Escalation.fs" />
     <Compile Include="Presentation.fs" />

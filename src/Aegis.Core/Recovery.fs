@@ -154,6 +154,17 @@ module Recovery =
         | Retry (attempts, _) -> attempts
         | _ -> 1
 
+    /// The application's own code may raise instead of answering. The attempt
+    /// was still made, so it is recorded as failed. Only the exception's type is
+    /// kept: a reason is stored as written, and a message may hold an address or
+    /// a secret. A programming defect or a cancellation is raised, as at every
+    /// other boundary. Requirements: core 7, 19, 29.
+    let private unlessRaised (what: string) (ask: unit -> 'T) : Result<'T, string> =
+        try
+            Ok(ask ())
+        with ex when not (Exceptions.isProgrammingDefect ex || Exceptions.isCancellation ex) ->
+            Result.Error $"{what} {ex.GetType().FullName}"
+
     /// Attempt recovery once.
     ///
     /// `authority` decides legality, `perform` does the work, and `verify`
@@ -212,13 +223,15 @@ module Recovery =
                     let started = record AwaitingVerification
 
                     let outcome =
-                        match perform action with
-                        | Result.Error reason -> FailedWith reason
-                        | Ok () ->
-                            match verify () with
-                            | Some true -> Succeeded
-                            | Some false -> FailedWith "recovery ran but the condition persists"
-                            | None -> AwaitingVerification
+                        match unlessRaised "the recovery action raised" (fun () -> perform action) with
+                        | Result.Error reason
+                        | Ok(Result.Error reason) -> FailedWith reason
+                        | Ok(Ok()) ->
+                            match unlessRaised "recovery ran but could not be verified: the check raised" verify with
+                            | Result.Error reason -> FailedWith reason
+                            | Ok(Some true) -> Succeeded
+                            | Ok(Some false) -> FailedWith "recovery ran but the condition persists"
+                            | Ok None -> AwaitingVerification
 
                     { Outcome = outcome
                       Attempt = record outcome

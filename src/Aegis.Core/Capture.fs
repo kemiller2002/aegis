@@ -205,35 +205,14 @@ module Aegis =
           StackTrace = ex.StackTrace |> Option.ofObj
           Inner = ex.InnerException |> Option.ofObj |> Option.map detail }
 
-    /// Programming defects must be distinguishable and must fail loudly rather
-    /// than becoming a harmless warning. Requirement: core 19.
-    let isProgrammingDefect (ex: exn) =
-        match ex with
-        | :? NullReferenceException
-        | :? IndexOutOfRangeException
-        | :? InvalidOperationException
-        | :? ArgumentException -> true
-        | _ -> false
+    /// See `Exceptions.isProgrammingDefect`. Requirement: core 19.
+    let isProgrammingDefect (ex: exn) = Exceptions.isProgrammingDefect ex
 
-    /// A timeout is an infrastructure failure, not a cancellation, even when
-    /// it arrives dressed as one: HttpClient reports its own Timeout as a
-    /// TaskCanceledException whose inner exception is a TimeoutException.
-    /// Requirements: core 29; aegis#13 AEGIS-QUAL-003.
-    let rec isTimeout (ex: exn) =
-        match ex with
-        | :? TimeoutException -> true
-        | :? OperationCanceledException as cancelled ->
-            cancelled.InnerException |> Option.ofObj |> Option.exists isTimeout
-        | _ -> false
+    /// See `Exceptions.isTimeout`. Requirements: core 29; aegis#13 AEGIS-QUAL-003.
+    let isTimeout (ex: exn) = Exceptions.isTimeout ex
 
-    /// Cancellation is not a failure: it may mean the user navigated away or a
-    /// newer request superseded this one. A timeout is excluded, because
-    /// nobody asked for it: it is a failure and must reach the fault model.
-    /// Requirement: core 29.
-    let isCancellation (ex: exn) =
-        match ex with
-        | :? OperationCanceledException -> not (isTimeout ex)
-        | _ -> false
+    /// See `Exceptions.isCancellation`. Requirement: core 29.
+    let isCancellation (ex: exn) = Exceptions.isCancellation ex
 
     /// Build a fault from a classified exception at a boundary.
     let faultOf config (scope: Scope) code category severity impact persistence recovery userMessage (ex: exn) =
